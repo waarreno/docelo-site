@@ -1,0 +1,94 @@
+:root {
+  --azul: #2563eb;
+  --menta: #10b981;
+  --menta-claro: #6ee7b7;
+  --azul-escuro: #1e40af;
+  --noite: #0b1120;
+  --noite-2: #111a2e;
+  --claro: #f7f9fc;
+  --texto: #1f2937;
+  --apoio: #475569;
+  --apoio-escuro: #94a3b8;
+  --linha: #e2e8f0;
+  --verde: #1e8e3e;
+  --vermelho: #d32f2f;
+  --raio: 18px;
+  --titulo: 'Lato', 'Segoe UI', sans-serif;
+  --corpo: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --largura: 1200px;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0;
+  font-family: var(--corpo);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--texto);
+  background: var(--claro);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img, video, svg { max-width: 100%; display: block; }
+.pagina { overflow-x: clip; position: relative; }
+a { color: inherit; }
+h1, h2, h3, h4 { font-family: var(--titulo); line-height: 1.08; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+button { font: inherit; }
+::selection { background: rgba(16, 185, 129, 0.28); }
+
+.envoltorio { width: min(var(--largura), calc(100% - 32px)); margin-inline: auto; }
+.secao { padding: clamp(80px, 11vw, 150px) 0; position: relative; }
+.escura { background: var(--noite); color: #e2e8f0; }
+.escura h2, .escura h3 { color: #fff; }
+
+.rotulo {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--titulo); font-weight: 700; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--menta);
+}
+.rotulo::before { content: ''; width: 34px; height: 3px; border-radius: 2px; background: currentColor; }
+.titulo-secao { font-size: clamp(34px, 5vw, 58px); font-weight: 900; color: var(--azul-escuro); margin-top: 18px; max-width: 18ch; }
+.escura .titulo-secao { color: #fff; }
+.texto-secao { font-size: clamp(17px, 1.5vw, 20px); color: var(--apoio); margin-top: 20px; max-width: 60ch; }
+.escura .texto-secao { color: var(--apoio-escuro); }
+.destaque, .destaque .palavra > span { background: linear-gradient(90deg, #60a5fa, var(--menta-claro)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.destaque:has(.palavra) { background: none; }
+.claro-fundo .destaque:not(:has(.palavra)), .claro-fundo .destaque .palavra > span { background-image: linear-gradient(90deg, var(--azul), var(--menta)); }
+
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 26px; border-radius: 999px; border: 0; cursor: pointer; text-decoration: none;
+  font-family: var(--corpo); font-weight: 600; font-size: 16px; line-height: 1.2;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.botao:focus-visible { outline: 3px solid var(--menta-claro); outline-offset: 3px; }
+.botao-primario { background: linear-gradient(135deg, var(--menta), #0ea371); color: #04231a; box-shadow: 0 10px 30px rgba(16, 185, 129, 0.35); }
+.botao-primario:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(16, 185, 129, 0.45); }
+.botao-secundario { background: rgba(255, 255, 255, 0.06); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.22); }
+.botao-secundario:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+.botao-azul { background: var(--azul-escuro); color: #fff; box-shadow: 0 10px 30px rgba(30, 64, 175, 0.3); }
+.botao-azul:hover { transform: translateY(-2px); background: var(--azul); }
+
+/* Janela do Windows com a tela do Docelo */
+.janela {
+  border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 90px rgba(2, 6, 23, 0.35), 0 8px 24px rgba(2, 6, 23, 0.15), 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+.janela-barra { height: 34px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid #e5e7eb; font-size: 13px; color: #334155; background: #fff; }
+.janela-barra .controles { margin-left: auto; letter-spacing: 16px; color: #64748b; font-size: 12px; }
+.janela-tela { position: relative; aspect-ratio: 1920 / 1200; background: #fff; }
+.janela-tela img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+
+/* Revelação ao rolar (ativada por JS) */
+.js [data-revelar] { opacity: 0; transform: translateY(34px); }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-revelar] { opacity: 1 !important; transform: none !important; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+.visivel-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

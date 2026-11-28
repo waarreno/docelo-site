@@ -1,0 +1,71 @@
+---
+import Aneis from './Aneis.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const arquivos = [
+  ['Prova_final_v3.docx', 'docx'], ['notas_2026_2.xlsx', 'xlsx'], ['frequencia_agosto.pdf', 'pdf'], ['plano_de_ensino.docx', 'docx'],
+  ['Ata_A1.docx', 'docx'], ['gabarito_corrigido.xlsx', 'xlsx'], ['aula_03_final.pptx', 'pptx'], ['ementa_revisada.docx', 'docx'],
+  ['lista_presenca.pdf', 'pdf'], ['simulado_(2).docx', 'docx'], ['boletim_turma_B.xlsx', 'xlsx'], ['certificados.pdf', 'pdf'],
+];
+// posições espalhadas (% do palco) e giro
+const pos = [[2, 6, -8], [27, 0, 5], [52, 4, -4], [76, 12, 7], [0, 40, 6], [77, 44, -6], [4, 76, -5], [28, 88, 4], [52, 84, -7], [75, 76, 5], [12, 22, 9], [60, 24, -9]];
+---
+<section class="problema" id="problema" data-fundo-claro aria-labelledby="titulo-problema">
+  <div class="envoltorio problema-texto">
+    <span class="rotulo" data-revelar>O desafio</span>
+    <h2 id="titulo-problema" class="titulo-secao claro-fundo" data-titulo-palavras>A rotina docente está espalhada em <span class="destaque">muitos arquivos</span>.</h2>
+    <p class="texto-secao" data-revelar>Planos em um lugar, provas em outro, notas numa planilha, frequência no papel. O Docelo reúne tudo num único programa, organizado por turma, disciplina e semestre.</p>
+  </div>
+  <div class="problema-palco" data-problema>
+    {arquivos.map(([nome, tipo], i) => (
+      <div class={`arquivo arquivo-${tipo}`} data-arquivo style={`left:${pos[i][0]}%;top:${pos[i][1]}%;--giro:${pos[i][2]}deg`}>
+        <span class="arquivo-icone">{tipo.toUpperCase()}</span><span class="arquivo-nome">{nome}</span>
+      </div>
+    ))}
+    <div class="problema-centro" data-centro>
+      <Aneis tamanho={120} />
+      <strong>docelo</strong>
+      <span>Planejamento, avaliação e notas</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .problema { background: var(--claro); padding: clamp(90px, 11vw, 150px) 0 60px; overflow: hidden; }
+  .problema-texto { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .problema-texto .titulo-secao { max-width: 20ch; }
+  .problema-texto .texto-secao { margin-inline: auto; }
+  .problema-palco { position: relative; height: min(60vh, 520px); width: min(1100px, calc(100% - 32px)); margin: 60px auto 0; }
+  .arquivo { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 16px; width: 250px; border-radius: 14px; background: #fff;
+    box-shadow: 0 18px 40px rgba(15,23,42,0.12), 0 0 0 1px rgba(15,23,42,0.05); transform: rotate(var(--giro)); font-size: 15px; color: var(--texto); will-change: transform; }
+  .arquivo-icone { width: 38px; height: 46px; border-radius: 6px; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; flex-shrink: 0; }
+  .arquivo-nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .arquivo-docx .arquivo-icone { background: #2b579a; } .arquivo-xlsx .arquivo-icone { background: #217346; }
+  .arquivo-pdf .arquivo-icone { background: #c62828; } .arquivo-pptx .arquivo-icone { background: #c43e1c; }
+  .problema-centro { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .problema-centro strong { font-family: var(--titulo); font-weight: 900; font-size: 64px; color: var(--azul-escuro); line-height: 1; margin-top: 10px; }
+  .problema-centro span { color: var(--apoio); font-size: 18px; }
+  @media (max-width: 700px) {
+    .arquivo { width: 170px; font-size: 12px; padding: 8px 10px; } .arquivo-icone { width: 28px; height: 34px; font-size: 9px; }
+    .problema-centro strong { font-size: 46px; }
+  }
+</style>
+
+<script>
+  import {gsap, reduzir} from '../scripts/animacoes';
+  const palco = document.querySelector<HTMLElement>('[data-problema]')!;
+  const arquivos = palco.querySelectorAll<HTMLElement>('[data-arquivo]');
+  const centro = palco.querySelector<HTMLElement>('[data-centro]')!;
+  if (!reduzir) {
+    const tl = gsap.timeline({scrollTrigger: {trigger: palco, start: 'top 85%', end: 'bottom 45%', scrub: 0.8}});
+    tl.from(centro, {opacity: 0, scale: 0.6, duration: 1}, 0.55);
+    arquivos.forEach((a, i) => {
+      const r = a.getBoundingClientRect();
+      const p = palco.getBoundingClientRect();
+      const dx = p.left + p.width / 2 - (r.left + r.width / 2);
+      const dy = p.top + p.height / 2 - (r.top + r.height / 2);
+      tl.to(a, {x: dx, y: dy, rotation: 180, scale: 0, opacity: 0, ease: 'power2.in', duration: 1}, i * 0.03);
+    });
+  } else {
+    arquivos.forEach((a) => (a.style.display = 'none'));
+  }
+</script>

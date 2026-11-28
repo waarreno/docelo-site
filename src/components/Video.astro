@@ -1,0 +1,38 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="video escura" aria-labelledby="titulo-video">
+  <div class="envoltorio video-cabeca">
+    <span class="rotulo" data-revelar>Em menos de 2 minutos</span>
+    <h2 id="titulo-video" class="titulo-secao" data-titulo-palavras>Veja o Docelo <span class="destaque">em ação</span>.</h2>
+  </div>
+  <div class="envoltorio video-moldura" data-revelar>
+    <video data-video preload="none" playsinline controls poster={`${base}/video/capa.jpg`} width="1920" height="1080">
+      <source src={`${base}/video/docelo.mp4`} type="video/mp4" />
+    </video>
+    <button class="video-play" data-play aria-label="Assistir ao vídeo">
+      <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</section>
+
+<style>
+  .video { padding: clamp(90px, 10vw, 140px) 0; overflow: hidden; position: relative; }
+  .video::before { content: ''; position: absolute; left: 50%; top: 55%; width: 1100px; height: 700px; transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, rgba(37,99,235,0.3), transparent 65%); pointer-events: none; }
+  .video-cabeca { text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: 50px; }
+  .video-moldura { position: relative; max-width: 1080px; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.1), 0 50px 120px rgba(0,0,0,0.5); }
+  video { width: 100%; height: auto; background: #000; }
+  .video-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 92px; height: 92px; border-radius: 50%; border: 0; cursor: pointer;
+    color: #04231a; background: var(--menta); box-shadow: 0 0 0 14px rgba(16,185,129,0.22), 0 20px 50px rgba(0,0,0,0.4); display: grid; place-items: center; transition: transform 0.3s; padding-left: 5px; }
+  .video-play:hover { transform: translate(-50%, -50%) scale(1.08); }
+  .video-moldura.tocando .video-play { display: none; }
+</style>
+
+<script>
+  const v = document.querySelector<HTMLVideoElement>('[data-video]')!;
+  const b = document.querySelector<HTMLButtonElement>('[data-play]')!;
+  b.addEventListener('click', () => { v.play(); });
+  v.addEventListener('play', () => v.parentElement!.classList.add('tocando'));
+</script>

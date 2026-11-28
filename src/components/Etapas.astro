@@ -1,0 +1,135 @@
+---
+import Janela from './Janela.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const etapas = [
+  {
+    n: '01', verbo: 'Planeje', titulo: 'Ementas, planos e aulas prontos em minutos',
+    itens: ['Ementas e planos de ensino em Word, no padrão da instituição', 'Apresentações em PowerPoint e atividades com versão do professor', 'Inteligência artificial opcional para sugerir conteúdos e aulas'],
+    tela: {src: 'guia_ementas.webp', alt: 'Tela de ementas do Docelo', lupa: {area: [298, 1102, 497, 56] as [number, number, number, number], x: '30%', y: '80%', w: 420}},
+  },
+  {
+    n: '02', verbo: 'Avalie', titulo: 'Provas, cartões-resposta e simulados',
+    itens: ['Banco de questões no padrão ENADE, com imagens e tabelas', 'Prova em Word, versão com gabarito e prova ampliada', 'Simulados de até 90 questões, com salas, carteiras e fiscais'],
+    tela: {src: 'guia_questoes.webp', alt: 'Banco de questões do Docelo', lupa: {area: [300, 305, 1000, 225] as [number, number, number, number], x: '24%', y: '62%', w: 480}},
+  },
+  {
+    n: '03', verbo: 'Corrija', titulo: 'Leitura automática dos cartões',
+    itens: ['Por foto do celular ou digitalização', 'Revisão das marcações duvidosas antes de lançar', 'PDF com cada cartão corrigido para a devolutiva'],
+    imagem: {src: 'cartao_corrigido.webp', alt: 'Cartão-resposta corrigido: acertos em verde, erros em vermelho e gabarito tracejado', w: 820, h: 930},
+  },
+  {
+    n: '04', verbo: 'Acompanhe', titulo: 'Notas, boletim e frequência',
+    itens: ['Notas dos cartões lançadas automaticamente no boletim', 'Situação de cada aluno e estatísticas por questão', 'Exportação em Excel ou CSV para o sistema acadêmico'],
+    imagem: {src: 'boletim.webp', alt: 'Boletim com médias e situação dos alunos', w: 1020, h: 640},
+  },
+  {
+    n: '05', verbo: 'Documente', titulo: 'Atas e certificados',
+    itens: ['Atas de aplicação de prova, reuniões e conselhos', 'Certificados em PDF com QR code de verificação', 'Assinaturas digitalizadas e conteúdo programático no verso'],
+    tela: {src: 'guia_certificados.webp', alt: 'Tela de certificados do Docelo', lupa: {area: [690, 170, 1170, 290] as [number, number, number, number], x: '32%', y: '58%', w: 470}},
+  },
+];
+---
+<section class="etapas" id="funcoes" data-fundo-claro aria-labelledby="titulo-etapas">
+  <div class="envoltorio etapas-cabeca">
+    <span class="rotulo" data-revelar>Funções</span>
+    <h2 id="titulo-etapas" class="titulo-secao claro-fundo" data-titulo-palavras>Tudo o que o professor faz, <span class="destaque">num só lugar</span>.</h2>
+  </div>
+
+  <div class="etapas-palco" data-etapas>
+    <div class="envoltorio etapas-grade">
+      <ol class="etapas-lista">
+        {etapas.map((e, i) => (
+          <li class:list={['etapa', {ativa: i === 0}]} data-etapa={i}>
+            <span class="etapa-numero">{e.n}</span>
+            <div>
+              <h3><span class="etapa-verbo">{e.verbo}</span><span class="etapa-titulo">{e.titulo}</span></h3>
+              <ul class="etapa-itens">{e.itens.map((t) => <li>{t}</li>)}</ul>
+              <div class="etapa-visual-movel">
+                {e.tela ? <Janela src={e.tela.src} alt={e.tela.alt} lupa={e.tela.lupa} />
+                  : <img class="etapa-imagem" src={`${base}/telas/${e.imagem!.src}`} alt={e.imagem!.alt} width={e.imagem!.w} height={e.imagem!.h} loading="lazy" />}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="etapas-visual" aria-hidden="true">
+        {etapas.map((e, i) => (
+          <div class:list={['etapa-painel', {ativa: i === 0}]} data-painel={i}>
+            {e.tela ? <Janela src={e.tela.src} alt="" lupa={e.tela.lupa} />
+              : <img class="etapa-imagem" src={`${base}/telas/${e.imagem!.src}`} alt="" width={e.imagem!.w} height={e.imagem!.h} loading="lazy" />}
+          </div>
+        ))}
+        <div class="etapas-progresso"><span data-progresso></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .etapas { background: var(--claro); padding: clamp(80px, 10vw, 140px) 0 40px; }
+  .etapas-cabeca { margin-bottom: 40px; }
+  .etapas-grade { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 64px; align-items: center; min-height: 100vh; padding: 90px 0 40px; }
+  .etapas-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .etapa { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 18px 20px; border-radius: 16px; cursor: pointer; transition: background 0.4s, box-shadow 0.4s; }
+  .etapa.ativa { background: #fff; box-shadow: 0 20px 50px rgba(15,23,42,0.08), 0 0 0 1px rgba(15,23,42,0.05); }
+  .etapa-numero { font-family: var(--titulo); font-weight: 900; font-size: 20px; color: #cbd5e1; padding-top: 3px; transition: color 0.4s; }
+  .etapa.ativa .etapa-numero { color: var(--menta); }
+  .etapa h3 { display: flex; flex-direction: column; gap: 4px; }
+  .etapa-verbo { font-size: 30px; font-weight: 900; color: #94a3b8; transition: color 0.4s; }
+  .etapa.ativa .etapa-verbo { color: var(--azul-escuro); }
+  .etapa-titulo { font-family: var(--corpo); font-size: 16px; font-weight: 500; color: var(--apoio); }
+  .etapa-itens { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.5s ease, opacity 0.4s, margin 0.4s; font-size: 15.5px; color: var(--apoio); }
+  .etapa.ativa .etapa-itens { max-height: 220px; opacity: 1; margin-top: 14px; }
+  .etapa-itens li { position: relative; padding-left: 22px; }
+  .etapa-itens li::before { content: ''; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid var(--menta); }
+  .etapa-visual-movel { display: none; }
+
+  .etapas-visual { position: relative; aspect-ratio: 1.42; }
+  .etapa-painel { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: translateY(30px) scale(0.97); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+  .etapa-painel.ativa { opacity: 1; transform: none; }
+  .etapa-painel > :global(.janela-lupa) { width: 100%; }
+  .etapa-imagem { max-height: 100%; width: auto; max-width: 100%; border-radius: 14px; box-shadow: 0 40px 90px rgba(2,6,23,0.22), 0 0 0 1px rgba(15,23,42,0.06); }
+  .etapas-progresso { position: absolute; left: 0; right: 0; bottom: -34px; height: 3px; border-radius: 2px; background: #e2e8f0; overflow: hidden; }
+  .etapas-progresso span { position: absolute; inset: 0; background: linear-gradient(90deg, var(--azul), var(--menta)); transform-origin: left; transform: scaleX(0.2); }
+
+  @media (max-width: 960px) {
+    .etapas-grade { grid-template-columns: 1fr; min-height: 0; padding: 0; }
+    .etapas-visual { display: none; }
+    .etapa { background: #fff; box-shadow: 0 16px 40px rgba(15,23,42,0.06); cursor: default; padding: 22px 18px 34px; margin-bottom: 18px; grid-template-columns: 1fr; }
+    .etapa-numero { color: var(--menta); }
+    .etapa-verbo { color: var(--azul-escuro); }
+    .etapa-itens { max-height: none; opacity: 1; margin-top: 14px; }
+    .etapa-visual-movel { display: block; margin-top: 22px; padding-bottom: 12%; }
+  }
+</style>
+
+<script>
+  import {gsap, ScrollTrigger, reduzir} from '../scripts/animacoes';
+  const palco = document.querySelector<HTMLElement>('[data-etapas]')!;
+  const itens = [...palco.querySelectorAll<HTMLElement>('[data-etapa]')];
+  const paineis = [...palco.querySelectorAll<HTMLElement>('[data-painel]')];
+  const barra = palco.querySelector<HTMLElement>('[data-progresso]')!;
+  let atual = 0;
+  const ativar = (i: number) => {
+    if (i === atual) return;
+    atual = i;
+    itens.forEach((el, k) => el.classList.toggle('ativa', k === i));
+    paineis.forEach((el, k) => el.classList.toggle('ativa', k === i));
+  };
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 961px)', () => {
+    const st = ScrollTrigger.create({
+      trigger: palco, start: 'top top', end: () => `+=${innerHeight * (reduzir ? 2 : 3.2)}`, pin: true, scrub: true,
+      onUpdate: (s) => {
+        ativar(Math.min(itens.length - 1, Math.floor(s.progress * itens.length * 0.999)));
+        barra.style.transform = `scaleX(${0.04 + s.progress * 0.96})`;
+      },
+    });
+    itens.forEach((el, k) => el.addEventListener('click', () => {
+      const y = st.start + (st.end - st.start) * ((k + 0.5) / itens.length);
+      const lenis = (window as any).lenis;
+      lenis ? lenis.scrollTo(y) : window.scrollTo({top: y, behavior: 'smooth'});
+    }));
+    return () => st.kill();
+  });
+</script>

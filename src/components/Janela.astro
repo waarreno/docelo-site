@@ -1,0 +1,41 @@
+---
+import Aneis from './Aneis.astro';
+/** Janela inteira do Docelo; `lupa` destaca uma área (px da imagem) e mostra o detalhe ampliado num cartão. */
+interface Props {
+  src: string; alt: string; largura?: number; altura?: number; titulo?: string;
+  lupa?: {area: [number, number, number, number]; x: string; y: string; w: number};
+  classe?: string;
+}
+const {src, alt, largura = 1920, altura = 1200, titulo = 'Docelo', lupa, classe = ''} = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = `${base}/telas/${src}`;
+const pct = (v: number, t: number) => `${(v / t) * 100}%`;
+let lupaEstilo = '';
+let retangulo = '';
+if (lupa) {
+  const [x, y, w, h] = lupa.area;
+  retangulo = `left:${pct(x, largura)};top:${pct(y, altura)};width:${pct(w, largura)};height:${pct(h, altura)}`;
+  const tamanho = (largura / w) * 100;
+  const px = largura === w ? 0 : (x / (largura - w)) * 100;
+  const py = altura === h ? 0 : (y / (altura - h)) * 100;
+  lupaEstilo = `left:${lupa.x};top:${lupa.y};width:${lupa.w}px;aspect-ratio:${w}/${h};background-image:url(${url});background-size:${tamanho}% auto;background-position:${px}% ${py}%`;
+}
+---
+<div class:list={['janela-lupa', classe]}>
+  <div class="janela">
+    <div class="janela-barra"><Aneis tamanho={18} /> {titulo} <span class="controles">─ ☐ ✕</span></div>
+    <div class="janela-tela" style={`aspect-ratio:${largura}/${altura}`}>
+      <img src={url} alt={alt} width={largura} height={altura} loading="lazy" decoding="async" />
+      {lupa && <span class="lupa-alvo" style={retangulo} aria-hidden="true"></span>}
+    </div>
+  </div>
+  {lupa && <div class="lupa-cartao" style={lupaEstilo} aria-hidden="true"></div>}
+</div>
+
+<style>
+  .janela-lupa { position: relative; }
+  .lupa-alvo { position: absolute; border-radius: 6px; box-shadow: 0 0 0 3px var(--menta), 0 0 0 9999px rgba(15, 23, 42, 0.08); background: rgba(16,185,129,0.06); }
+  .lupa-cartao { position: absolute; border-radius: 14px; background-repeat: no-repeat; background-color: #fff;
+    box-shadow: 0 0 0 3px var(--menta), 0 30px 70px rgba(2, 6, 23, 0.32); max-width: 92%; }
+  @media (max-width: 700px) { .lupa-cartao { width: 78% !important; left: 11% !important; top: auto !important; bottom: -16% !important; } }
+</style>

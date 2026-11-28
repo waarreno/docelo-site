@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Topo from '../components/Topo.astro';
+import Abertura from '../components/Abertura.astro';
+import Problema from '../components/Problema.astro';
+import Video from '../components/Video.astro';
+import Etapas from '../components/Etapas.astro';
+import Correcao from '../components/Correcao.astro';
+import Recursos from '../components/Recursos.astro';
+import Instituicoes from '../components/Instituicoes.astro';
+import Autoria from '../components/Autoria.astro';
+import Perguntas from '../components/Perguntas.astro';
+import Baixar from '../components/Baixar.astro';
+import Rodape from '../components/Rodape.astro';
+---
+<Base>
+  <Topo />
+  <main>
+    <Abertura />
+    <Problema />
+    <Video />
+    <Etapas />
+    <Correcao />
+    <Recursos />
+    <Instituicoes />
+    <Autoria />
+    <Perguntas />
+    <Baixar />
+  </main>
+  <Rodape />
+</Base>
+
+<style is:global>
+  .palavra { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .palavra > span { display: inline-block; }
+  .secao, .correcao, .recursos, .autoria, .perguntas, .baixar { padding: clamp(90px, 11vw, 150px) 0; position: relative; }
+</style>
+
+<script>
+  import '../scripts/animacoes';
+</script>

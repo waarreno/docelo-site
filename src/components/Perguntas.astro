@@ -1,0 +1,49 @@
+---
+const perguntas = [
+  ['O teste de 30 dias é realmente gratuito?', 'Sim. Basta baixar e instalar: não há cadastro, cartão de crédito ou compromisso. Durante 30 dias, todas as funções ficam liberadas.'],
+  ['O que acontece depois dos 30 dias?', 'O programa passa ao modo somente leitura: você continua consultando e exportando tudo o que cadastrou, e nenhum dado é apagado. Com a licença ativada, todas as funções voltam imediatamente.'],
+  ['Onde ficam os dados dos alunos?', 'No próprio computador do professor, numa pasta do usuário do Windows. O Docelo não envia os dados para servidores próprios. O backup é feito pelo próprio programa, no local que você escolher.'],
+  ['Precisa de internet?', 'Não para o uso diário. A internet é usada apenas para buscar atualizações, para a inteligência artificial (se você a ativar) e para consultar endereços pelo CEP.'],
+  ['A inteligência artificial é obrigatória?', 'Não. A IA é opcional e pode ser usada com serviços gratuitos. Tudo o que ela sugere passa pela sua revisão antes de ser usado.'],
+  ['Serve para qualquer curso ou área?', 'Sim. O Docelo foi pensado para professores de qualquer área do ensino técnico e superior: provas, notas, planos e documentos funcionam da mesma forma em todos os cursos.'],
+  ['Quais são os requisitos?', 'Windows 10 ou 11 (64 bits). Para abrir e editar os documentos gerados, Microsoft Word ou LibreOffice. Para ler os cartões, câmera do celular ou digitalizadora.'],
+  ['Por que o Windows mostra um aviso ao instalar?', 'O Windows SmartScreen exibe “O Windows protegeu o computador” para programas novos, que ainda não acumularam reputação na Microsoft. Clique em “Mais informações” e depois em “Executar assim mesmo”. O instalador oficial está disponível somente nesta página, e você pode conferir a sua integridade pelo código SHA-256.'],
+  ['Como funciona a licença institucional?', 'A licença é anual e dimensionada pelo número de professores. Ela é ativada com um código, renova-se automaticamente quando o contrato é renovado e inclui todas as atualizações.'],
+];
+---
+<section class="perguntas" id="perguntas" data-fundo-claro aria-labelledby="titulo-perguntas">
+  <div class="envoltorio perguntas-grade">
+    <div>
+      <span class="rotulo" data-revelar>Perguntas frequentes</span>
+      <h2 id="titulo-perguntas" class="titulo-secao claro-fundo" data-titulo-palavras>Ficou <span class="destaque">alguma dúvida</span>?</h2>
+      <p class="texto-secao" data-revelar>Se a sua pergunta não estiver aqui, use o formulário de proposta: respondemos pessoalmente.</p>
+    </div>
+    <div class="lista">
+      {perguntas.map(([p, r], k) => (
+        <details class="item" data-revelar data-atraso={Math.min(k, 4) * 0.05} open={k === 0}>
+          <summary>{p}<span class="sinal" aria-hidden="true"></span></summary>
+          <p>{r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .perguntas { background: #fff; }
+  .perguntas-grade { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 70px; align-items: start; }
+  .perguntas-grade > div:first-child { position: sticky; top: 120px; }
+  .lista { display: grid; gap: 12px; }
+  .item { border-radius: 16px; background: var(--claro); box-shadow: 0 0 0 1px rgba(15,23,42,0.05); transition: background 0.3s, box-shadow 0.3s; }
+  .item[open] { background: #fff; box-shadow: 0 20px 50px rgba(15,23,42,0.08), 0 0 0 1px rgba(16,185,129,0.35); }
+  summary { list-style: none; cursor: pointer; padding: 22px 24px; font-weight: 600; font-size: 17px; display: flex; justify-content: space-between; gap: 20px; align-items: center; color: var(--texto); }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; border-radius: 16px; }
+  .sinal { width: 28px; height: 28px; border-radius: 50%; background: rgba(37,99,235,0.08); position: relative; flex-shrink: 0; transition: transform 0.3s, background 0.3s; }
+  .sinal::before, .sinal::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; background: var(--azul); border-radius: 2px; }
+  .sinal::after { transform: rotate(90deg); transition: transform 0.3s; }
+  .item[open] .sinal { background: var(--menta); } .item[open] .sinal::before, .item[open] .sinal::after { background: #fff; }
+  .item[open] .sinal::after { transform: rotate(0); }
+  .item p { padding: 0 24px 22px; color: var(--apoio); }
+  @media (max-width: 860px) { .perguntas-grade { grid-template-columns: 1fr; gap: 36px; } .perguntas-grade > div:first-child { position: static; } }
+</style>

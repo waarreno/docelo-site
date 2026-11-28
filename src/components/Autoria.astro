@@ -1,0 +1,37 @@
+---
+import Aneis from './Aneis.astro';
+---
+<section class="autoria escura" id="autoria" aria-labelledby="titulo-autoria">
+  <div class="envoltorio autoria-grade">
+    <div class="autoria-marca" data-revelar aria-hidden="true">
+      <div class="autoria-aneis"><Aneis tamanho="100%" /></div>
+      <span class="autoria-aspas">“</span>
+    </div>
+    <div>
+      <span class="rotulo" data-revelar>Quem criou</span>
+      <h2 id="titulo-autoria" class="titulo-secao" data-titulo-palavras>Criado por um professor, <span class="destaque">para professores</span>.</h2>
+      <blockquote class="citacao" data-revelar>
+        <p>O Docelo nasceu da minha própria rotina em sala de aula. Montar provas, corrigir cartões, lançar notas e preencher documentos tomava horas que deveriam ser dedicadas ao ensino. Criei o programa para devolver esse tempo aos professores — com o cuidado de quem conhece de perto as exigências da coordenação e da instituição.</p>
+      </blockquote>
+      <div class="assinatura" data-revelar>
+        <strong>Prof. Wárreno Guimarães</strong>
+        <span>Professor do ensino superior e criador do Docelo</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .autoria { background: radial-gradient(ellipse at 20% 50%, rgba(37,99,235,0.22), transparent 55%), var(--noite); }
+  .autoria-grade { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 70px; align-items: center; }
+  .autoria-marca { position: relative; aspect-ratio: 1; max-width: 380px; width: 100%; justify-self: center; }
+  .autoria-aneis { width: 100%; filter: drop-shadow(0 0 40px rgba(16,185,129,0.35)); animation: respira 7s ease-in-out infinite; }
+  @keyframes respira { 50% { transform: scale(1.04) rotate(4deg); } }
+  .autoria-aspas { position: absolute; right: -6%; bottom: -10%; font-family: Georgia, serif; font-size: 220px; line-height: 1; color: rgba(110,231,183,0.22); }
+  .citacao { margin: 30px 0 0; padding: 0 0 0 26px; border-left: 3px solid var(--menta); }
+  .citacao p { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.65; color: #cbd5e1; }
+  .assinatura { margin-top: 28px; display: grid; gap: 2px; }
+  .assinatura strong { font-family: var(--titulo); font-size: 22px; color: #fff; }
+  .assinatura span { color: var(--apoio-escuro); font-size: 15px; }
+  @media (max-width: 860px) { .autoria-grade { grid-template-columns: 1fr; gap: 40px; } .autoria-marca { max-width: 220px; } }
+</style>

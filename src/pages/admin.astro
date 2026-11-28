@@ -1,0 +1,264 @@
+---
+import Base from '../layouts/Base.astro';
+import Aneis from '../components/Aneis.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base titulo="Painel de propostas — Docelo" indexar={false}>
+  <div class="adm">
+    <!-- Entrada -->
+    <section class="entrada" data-tela="entrada" hidden>
+      <form class="cartao-entrada" data-form-entrada>
+        <a class="marca" href={`${base}/`}><Aneis tamanho={36} /> docelo</a>
+        <h1>Painel de propostas</h1>
+        <p class="sub">Acesso restrito ao administrador.</p>
+        <label>E-mail<input name="email" type="email" required autocomplete="username" /></label>
+        <label>Senha<input name="senha" type="password" required minlength="8" autocomplete="current-password" /></label>
+        <button class="botao botao-azul" type="submit" data-botao-entrar>Entrar</button>
+        <p class="msg" data-msg-entrada role="status"></p>
+        <button type="button" class="link" data-primeiro>Primeiro acesso: criar senha</button>
+      </form>
+    </section>
+
+    <!-- Painel -->
+    <section class="painel" data-tela="painel" hidden>
+      <header class="painel-topo">
+        <a class="marca" href={`${base}/`}><Aneis tamanho={30} /> docelo</a>
+        <span class="painel-titulo">Painel de propostas</span>
+        <span class="usuario" data-usuario></span>
+        <button class="botao-leve" data-sair>Sair</button>
+      </header>
+
+      <div class="painel-corpo">
+        <div class="contadores" data-contadores></div>
+        <div class="ferramentas">
+          <input type="search" placeholder="Buscar por nome, instituição, e-mail…" data-busca />
+          <div class="filtros" data-filtros></div>
+          <button class="botao-leve" data-atualizar title="Atualizar">↻ Atualizar</button>
+          <button class="botao-leve" data-csv>Exportar CSV</button>
+        </div>
+        <div class="grade">
+          <div class="lista-caixa">
+            <table class="lista">
+              <thead><tr><th>Recebida</th><th>Instituição</th><th>Contato</th><th>Professores</th><th>Situação</th></tr></thead>
+              <tbody data-linhas></tbody>
+            </table>
+            <p class="vazio" data-vazio hidden>Nenhuma solicitação encontrada.</p>
+          </div>
+          <aside class="detalhe" data-detalhe>
+            <p class="vazio">Selecione uma solicitação para ver os detalhes.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .adm { min-height: 100vh; background: #f1f5f9; }
+  .marca { display: inline-flex; align-items: center; gap: 10px; font-family: var(--titulo); font-weight: 900; font-size: 24px; color: var(--azul-escuro); text-decoration: none; }
+  .entrada { min-height: 100vh; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at 30% 20%, rgba(37,99,235,0.35), transparent 60%), var(--noite); }
+  .cartao-entrada { width: min(420px, 100%); background: #fff; border-radius: 22px; padding: 34px; display: grid; gap: 14px; box-shadow: 0 40px 90px rgba(0,0,0,0.35); }
+  .cartao-entrada h1 { font-size: 28px; color: var(--azul-escuro); margin-top: 8px; }
+  .sub { color: var(--apoio); margin-top: -6px; }
+  label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+  input, select, textarea { font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--linha); background: #fff; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 4px rgba(37,99,235,0.12); }
+  .msg { font-size: 14px; min-height: 1.3em; } .msg.erro { color: var(--vermelho); } .msg.ok { color: var(--verde); }
+  .link { background: none; border: 0; color: var(--azul); cursor: pointer; padding: 0; font-size: 14px; justify-self: start; }
+
+  .painel-topo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 18px; padding: 14px 24px; background: #fff; box-shadow: 0 1px 0 var(--linha); }
+  .painel-titulo { font-weight: 600; color: var(--apoio); }
+  .usuario { margin-left: auto; font-size: 14px; color: var(--apoio); }
+  .botao-leve { border: 0; background: #eef2f7; color: var(--texto); padding: 9px 14px; border-radius: 10px; cursor: pointer; font-size: 14px; white-space: nowrap; }
+  .botao-leve:hover { background: #e2e8f0; }
+  .painel-corpo { padding: 24px; max-width: 1500px; margin: 0 auto; }
+  .contadores { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .contador { background: #fff; border-radius: 14px; padding: 14px 16px; box-shadow: 0 0 0 1px rgba(15,23,42,0.05); }
+  .contador strong { display: block; font-family: var(--titulo); font-size: 30px; color: var(--azul-escuro); line-height: 1.1; }
+  .contador span { font-size: 13px; color: var(--apoio); }
+  .ferramentas { display: flex; gap: 10px; margin: 18px 0; flex-wrap: wrap; align-items: center; }
+  .ferramentas input { flex: 1 1 260px; width: auto; }
+  .filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip { border: 0; padding: 8px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--linha); cursor: pointer; font-size: 13px; }
+  .chip.ativo { background: var(--azul-escuro); color: #fff; box-shadow: none; }
+  .grade { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; align-items: start; }
+  .lista-caixa { background: #fff; border-radius: 16px; overflow: auto; box-shadow: 0 0 0 1px rgba(15,23,42,0.05); }
+  .lista { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .lista th { text-align: left; padding: 12px 14px; background: #f8fafc; color: var(--apoio); font-weight: 600; font-size: 13px; position: sticky; top: 0; }
+  .lista td { padding: 12px 14px; border-top: 1px solid #eef2f7; vertical-align: top; }
+  .lista tr { cursor: pointer; }
+  .lista tbody tr:hover { background: #f8fafc; }
+  .lista tr.sel { background: #eef4ff; }
+  .lista tr.nova td:first-child { box-shadow: inset 3px 0 0 var(--menta); }
+  .lista small { display: block; color: var(--apoio); }
+  .pilula { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .s-nova { background: rgba(16,185,129,0.14); color: #047857; }
+  .s-em_contato { background: rgba(37,99,235,0.12); color: var(--azul-escuro); }
+  .s-proposta_enviada { background: rgba(217,119,6,0.14); color: #b45309; }
+  .s-fechada { background: rgba(30,142,62,0.14); color: var(--verde); }
+  .s-descartada { background: #eef2f7; color: #64748b; }
+  .vazio { color: var(--apoio); padding: 24px; text-align: center; }
+  .detalhe { background: #fff; border-radius: 16px; padding: 22px; box-shadow: 0 0 0 1px rgba(15,23,42,0.05); position: sticky; top: 80px; }
+  .detalhe h2 { font-size: 22px; color: var(--azul-escuro); }
+  .detalhe .quando { color: var(--apoio); font-size: 13px; margin-top: 4px; }
+  .campos-det { display: grid; grid-template-columns: 130px 1fr; gap: 8px 12px; margin: 18px 0; font-size: 14px; }
+  .campos-det dt { color: var(--apoio); } .campos-det dd { margin: 0; word-break: break-word; }
+  .mensagem { white-space: pre-wrap; background: #f8fafc; border-radius: 12px; padding: 12px 14px; font-size: 14px; }
+  .acoes-contato { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+  .acoes-contato a { text-decoration: none; }
+  .det-form { display: grid; gap: 12px; margin-top: 12px; border-top: 1px solid #eef2f7; padding-top: 16px; }
+  .det-botoes { display: flex; gap: 8px; align-items: center; }
+  .perigo { background: none; border: 1.5px solid #fecaca; color: var(--vermelho); padding: 9px 14px; border-radius: 10px; cursor: pointer; margin-left: auto; }
+  @media (max-width: 1000px) { .grade { grid-template-columns: 1fr; } .contadores { grid-template-columns: repeat(3, 1fr); } .detalhe { position: static; } }
+  @media (max-width: 560px) { .contadores { grid-template-columns: repeat(2, 1fr); } .painel-titulo, .usuario { display: none; } }
+</style>
+
+<script>
+  import {createClient} from '@supabase/supabase-js';
+  import {SUPABASE_URL, SUPABASE_CHAVE} from '../scripts/config';
+
+  type Sol = {id: string; criado_em: string; nome: string; email: string; telefone: string | null; instituicao: string; cargo: string | null;
+    professores: string | null; mensagem: string | null; origem: string | null; status: string; notas: string | null; atualizado_em: string | null};
+  const SIT: Record<string, string> = {nova: 'Nova', em_contato: 'Em contato', proposta_enviada: 'Proposta enviada', fechada: 'Fechada', descartada: 'Descartada'};
+
+  const sb = createClient(SUPABASE_URL, SUPABASE_CHAVE, {auth: {persistSession: true, storageKey: 'docelo-admin'}});
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]!));
+  const data = (s: string) => new Date(s).toLocaleString('pt-BR', {dateStyle: 'short', timeStyle: 'short'});
+
+  let todas: Sol[] = [];
+  let filtro = 'todas';
+  let selecionada: string | null = null;
+
+  const mostrarTela = (t: 'entrada' | 'painel') => {
+    document.querySelectorAll<HTMLElement>('[data-tela]').forEach((el) => (el.hidden = el.dataset.tela !== t));
+  };
+  const msgEntrada = (t: string, tipo = 'erro') => { const m = $('[data-msg-entrada]'); m.textContent = t; m.className = `msg ${tipo}`; };
+
+  // ---------- Entrada ----------
+  const formEntrada = $<HTMLFormElement>('[data-form-entrada]');
+  formEntrada.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = new FormData(formEntrada);
+    const b = $<HTMLButtonElement>('[data-botao-entrar]'); b.disabled = true;
+    const {error} = await sb.auth.signInWithPassword({email: String(d.get('email')), password: String(d.get('senha'))});
+    b.disabled = false;
+    if (error) msgEntrada(/confirm/i.test(error.message) ? 'Confirme o e-mail pelo link recebido e tente de novo.' : 'E-mail ou senha incorretos.');
+  });
+  $('[data-primeiro]').addEventListener('click', async () => {
+    const d = new FormData(formEntrada);
+    const email = String(d.get('email') || ''); const senha = String(d.get('senha') || '');
+    if (!email || senha.length < 8) { msgEntrada('Informe o e-mail e uma senha nova com pelo menos 8 caracteres.'); return; }
+    const {error} = await sb.auth.signUp({email, password: senha});
+    if (error) msgEntrada(/registered|exists/i.test(error.message) ? 'Este e-mail já tem acesso. Use “Entrar”.' : error.message);
+    else msgEntrada('Acesso criado. Se receber um e-mail de confirmação, clique no link e depois entre com a senha.', 'ok');
+  });
+  $('[data-sair]').addEventListener('click', () => sb.auth.signOut());
+
+  sb.auth.onAuthStateChange((_ev, sessao) => {
+    if (sessao) { $('[data-usuario]').textContent = sessao.user.email || ''; mostrarTela('painel'); carregar(); }
+    else mostrarTela('entrada');
+  });
+
+  // ---------- Dados ----------
+  async function carregar() {
+    const {data: linhas, error} = await sb.from('solicitacoes').select('*').order('criado_em', {ascending: false});
+    if (error) { $('[data-linhas]').innerHTML = `<tr><td colspan="5" class="vazio">Erro ao carregar: ${esc(error.message)}</td></tr>`; return; }
+    todas = (linhas || []) as Sol[];
+    desenhar();
+  }
+
+  function filtradas() {
+    const q = $<HTMLInputElement>('[data-busca]').value.trim().toLowerCase();
+    return todas.filter((s) => (filtro === 'todas' || s.status === filtro) &&
+      (!q || [s.nome, s.instituicao, s.email, s.cargo, s.telefone, s.mensagem].some((v) => (v || '').toLowerCase().includes(q))));
+  }
+
+  function desenhar() {
+    const cont = (st: string) => todas.filter((s) => s.status === st).length;
+    $('[data-contadores]').innerHTML = [['Total', todas.length], ...Object.entries(SIT).map(([k, v]) => [v, cont(k)])]
+      .map(([t, n]) => `<div class="contador"><strong>${n}</strong><span>${t}</span></div>`).join('');
+    $('[data-filtros]').innerHTML = [['todas', 'Todas'], ...Object.entries(SIT)]
+      .map(([k, v]) => `<button class="chip ${filtro === k ? 'ativo' : ''}" data-f="${k}">${v}</button>`).join('');
+    const lista = filtradas();
+    $('[data-vazio]').hidden = lista.length > 0;
+    $('[data-linhas]').innerHTML = lista.map((s) => `
+      <tr data-id="${s.id}" class="${s.id === selecionada ? 'sel' : ''} ${s.status === 'nova' ? 'nova' : ''}">
+        <td>${data(s.criado_em)}</td>
+        <td><strong>${esc(s.instituicao)}</strong>${s.cargo ? `<small>${esc(s.cargo)}</small>` : ''}</td>
+        <td>${esc(s.nome)}<small>${esc(s.email)}</small></td>
+        <td>${esc(s.professores || '—')}</td>
+        <td><span class="pilula s-${s.status}">${SIT[s.status] || s.status}</span></td>
+      </tr>`).join('');
+    detalhar();
+  }
+
+  function detalhar() {
+    const caixa = $('[data-detalhe]');
+    const s = todas.find((x) => x.id === selecionada);
+    if (!s) { caixa.innerHTML = '<p class="vazio">Selecione uma solicitação para ver os detalhes.</p>'; return; }
+    const fone = (s.telefone || '').replace(/\D/g, '');
+    const wa = fone ? `https://wa.me/${fone.length <= 11 ? '55' + fone : fone}` : '';
+    caixa.innerHTML = `
+      <h2>${esc(s.instituicao)}</h2>
+      <p class="quando">Recebida em ${data(s.criado_em)}${s.atualizado_em ? ` · atualizada em ${data(s.atualizado_em)}` : ''}</p>
+      <dl class="campos-det">
+        <dt>Nome</dt><dd>${esc(s.nome)}</dd>
+        <dt>Cargo</dt><dd>${esc(s.cargo || '—')}</dd>
+        <dt>E-mail</dt><dd>${esc(s.email)}</dd>
+        <dt>Telefone</dt><dd>${esc(s.telefone || '—')}</dd>
+        <dt>Professores</dt><dd>${esc(s.professores || '—')}</dd>
+      </dl>
+      ${s.mensagem ? `<div class="mensagem">${esc(s.mensagem)}</div>` : ''}
+      <div class="acoes-contato">
+        <a class="botao-leve" href="mailto:${esc(s.email)}?subject=${encodeURIComponent('Docelo — proposta para ' + s.instituicao)}">✉ Responder por e-mail</a>
+        ${wa ? `<a class="botao-leve" href="${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+      </div>
+      <form class="det-form" data-det>
+        <label>Situação<select name="status">${Object.entries(SIT).map(([k, v]) => `<option value="${k}" ${k === s.status ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label>Anotações<textarea name="notas" rows="5" maxlength="5000" placeholder="Histórico do contato, valores, próximos passos…">${esc(s.notas || '')}</textarea></label>
+        <div class="det-botoes"><button class="botao botao-azul" type="submit">Salvar</button><span class="msg" data-msg-det></span>
+          <button type="button" class="perigo" data-excluir>Excluir</button></div>
+      </form>`;
+    const f = caixa.querySelector<HTMLFormElement>('[data-det]')!;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      const {error} = await sb.from('solicitacoes').update({status: d.get('status'), notas: String(d.get('notas') || '') || null}).eq('id', s.id);
+      const m = caixa.querySelector<HTMLElement>('[data-msg-det]')!;
+      if (error) { m.textContent = 'Erro ao salvar.'; m.className = 'msg erro'; return; }
+      m.textContent = 'Salvo.'; m.className = 'msg ok';
+      await carregar();
+    });
+    caixa.querySelector('[data-excluir]')!.addEventListener('click', async () => {
+      if (!confirm(`Excluir definitivamente a solicitação de ${s.nome} (${s.instituicao})? Esta ação não pode ser desfeita.`)) return;
+      const {error} = await sb.from('solicitacoes').delete().eq('id', s.id);
+      if (!error) { selecionada = null; await carregar(); }
+    });
+  }
+
+  $('[data-linhas]').addEventListener('click', (e) => {
+    const tr = (e.target as HTMLElement).closest<HTMLElement>('tr[data-id]');
+    if (tr) { selecionada = tr.dataset.id!; desenhar(); }
+  });
+  $('[data-filtros]').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-f]');
+    if (b) { filtro = b.dataset.f!; desenhar(); }
+  });
+  $('[data-busca]').addEventListener('input', desenhar);
+  $('[data-atualizar]').addEventListener('click', carregar);
+  $('[data-csv]').addEventListener('click', () => {
+    const cols: (keyof Sol)[] = ['criado_em', 'status', 'instituicao', 'nome', 'cargo', 'email', 'telefone', 'professores', 'mensagem', 'notas'];
+    const cel = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const csv = '﻿' + [cols.join(';'), ...filtradas().map((s) => cols.map((c) => cel(c === 'status' ? SIT[s.status] : c === 'criado_em' ? data(s.criado_em) : s[c])).join(';'))].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+    a.download = `solicitacoes_docelo_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  });
+  // Atualiza a cada minuto, exceto enquanto uma anotação estiver sendo editada.
+  setInterval(() => {
+    const editando = $('[data-detalhe]').contains(document.activeElement);
+    if (!document.hidden && !editando && !$('[data-tela="painel"]').hidden) carregar();
+  }, 60000);
+</script>

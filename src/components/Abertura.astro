@@ -1,0 +1,106 @@
+---
+import Aneis from './Aneis.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="abertura escura" aria-labelledby="titulo-abertura">
+  <canvas class="abertura-pontos" data-pontos aria-hidden="true"></canvas>
+  <div class="brilho brilho-a" aria-hidden="true"></div>
+  <div class="brilho brilho-b" aria-hidden="true"></div>
+
+  <div class="envoltorio abertura-grade">
+    <div class="abertura-texto">
+      <p class="selo" data-entrada><span class="selo-ponto"></span>Para professores e instituições de ensino</p>
+      <h1 id="titulo-abertura" class="abertura-titulo" data-titulo-palavras>Do plano de aula à <span class="destaque">nota final</span>.</h1>
+      <p class="abertura-sub" data-entrada>Planejamento, avaliação e notas num só programa. Provas em Word, cartões-resposta corrigidos automaticamente, simulados, boletins, atas e certificados — para professores de qualquer área.</p>
+      <div class="abertura-acoes" data-entrada>
+        <a class="botao botao-primario" href={`${base}/#baixar`}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Baixar grátis por 30 dias
+        </a>
+        <a class="botao botao-secundario" href={`${base}/#proposta`}>Solicitar proposta</a>
+      </div>
+      <ul class="abertura-confianca" data-entrada>
+        <li>Windows 10 e 11</li><li>Sem cadastro para testar</li><li>Dados no seu computador</li>
+      </ul>
+    </div>
+
+    <div class="abertura-visual" data-inclinar>
+      <div class="aneis-fundo" aria-hidden="true"><Aneis tamanho="100%" desenhar /></div>
+      <div class="janela abertura-janela">
+        <div class="janela-barra"><Aneis tamanho={18} /> Docelo <span class="controles">─ ☐ ✕</span></div>
+        <div class="janela-tela"><img src={`${base}/telas/guia_inicio.webp`} alt="Tela inicial do Docelo com o passo a passo de configuração" width="1920" height="1200" fetchpriority="high" /></div>
+      </div>
+      <div class="flutuante flutuante-a" aria-hidden="true">
+        <span class="flutuante-icone" style="background:#2B579A">W</span>
+        <div><strong>Prova_A1.docx</strong><small>Gerada em 1 clique</small></div>
+      </div>
+      <div class="flutuante flutuante-b" aria-hidden="true">
+        <span class="flutuante-nota">8,4</span>
+        <div><strong>21 de 25 acertos</strong><small>Cartão corrigido</small></div>
+      </div>
+    </div>
+  </div>
+  <a class="rolar" href="#problema" aria-label="Rolar para baixo"><span></span></a>
+</section>
+
+<style>
+  .abertura { min-height: 100svh; display: flex; align-items: center; padding: 120px 0 90px; overflow: hidden; isolation: isolate; }
+  .abertura-pontos { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .brilho { position: absolute; border-radius: 50%; filter: blur(20px); z-index: -2; pointer-events: none; }
+  .brilho-a { width: 900px; height: 900px; left: -260px; top: -380px; background: radial-gradient(circle, rgba(37,99,235,0.38), transparent 62%); animation: deriva 18s ease-in-out infinite alternate; }
+  .brilho-b { width: 800px; height: 800px; right: -240px; bottom: -420px; background: radial-gradient(circle, rgba(16,185,129,0.28), transparent 62%); animation: deriva 22s ease-in-out infinite alternate-reverse; }
+  @keyframes deriva { to { transform: translate(80px, 60px) scale(1.08); } }
+
+  .abertura-grade { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
+  .selo { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; font-size: 14px; color: #cbd5e1;
+    background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); }
+  .selo-ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--menta); box-shadow: 0 0 0 4px rgba(16,185,129,0.2); animation: pulsa 2.2s infinite; }
+  @keyframes pulsa { 50% { box-shadow: 0 0 0 8px rgba(16,185,129,0); } }
+  .abertura-titulo { font-size: clamp(46px, 6.6vw, 88px); font-weight: 900; color: #fff; margin-top: 26px; letter-spacing: -0.025em; }
+  .abertura-sub { font-size: clamp(17px, 1.5vw, 20px); color: #a8b5c8; margin-top: 26px; max-width: 34em; }
+  .abertura-acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+  .abertura-confianca { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 30px 0 0; font-size: 14px; color: #94a3b8; }
+  .abertura-confianca li { display: flex; align-items: center; gap: 8px; }
+  .abertura-confianca li::before { content: ''; width: 16px; height: 16px; border-radius: 50%; background: rgba(16,185,129,0.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%236EE7B7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }
+
+  .abertura-visual { position: relative; perspective: 1400px; }
+  .aneis-fundo { position: absolute; width: 118%; left: -9%; top: -26%; opacity: 0.16; z-index: -1; animation: gira 60s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  .abertura-janela { transform-style: preserve-3d; transition: transform 0.4s ease-out; }
+  .flutuante { position: absolute; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,0.97);
+    box-shadow: 0 24px 50px rgba(2,6,23,0.35); color: var(--texto); font-size: 14px; animation: flutua 6s ease-in-out infinite; }
+  .flutuante strong { display: block; font-size: 14px; }
+  .flutuante small { color: var(--apoio); font-size: 12px; }
+  .flutuante-a { left: -34px; bottom: 16%; }
+  .flutuante-b { right: -26px; top: 10%; animation-delay: -3s; }
+  .flutuante-icone { width: 34px; height: 40px; border-radius: 6px; color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .flutuante-nota { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: var(--verde); background: rgba(30,142,62,0.1); box-shadow: inset 0 0 0 2.5px var(--verde); }
+  @keyframes flutua { 50% { transform: translateY(-12px); } }
+
+  .rolar { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: 26px; height: 42px; border-radius: 14px; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.28); }
+  .rolar span { position: absolute; left: 50%; top: 9px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--menta-claro); animation: desce 1.8s infinite; }
+  @keyframes desce { 60% { transform: translateY(12px); opacity: 0; } 100% { opacity: 0; } }
+
+  @media (max-width: 960px) {
+    .abertura-grade { grid-template-columns: 1fr; gap: 64px; }
+    .abertura { padding-top: 110px; }
+    .flutuante-a { left: -6px; } .flutuante-b { right: -6px; }
+    .rolar { display: none; }
+  }
+</style>
+
+<script>
+  import {iniciarPontos} from '../scripts/pontos';
+  iniciarPontos(document.querySelector('[data-pontos]') as HTMLCanvasElement);
+
+  // Inclinação 3D da janela acompanhando o mouse.
+  const visual = document.querySelector<HTMLElement>('[data-inclinar]');
+  const janela = visual?.querySelector<HTMLElement>('.abertura-janela');
+  if (visual && janela && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    window.addEventListener('mousemove', (e) => {
+      const x = e.clientX / innerWidth - 0.5;
+      const y = e.clientY / innerHeight - 0.5;
+      janela.style.transform = `rotateY(${x * -9}deg) rotateX(${y * 7}deg)`;
+    }, {passive: true});
+  }
+</script>

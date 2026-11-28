@@ -1,0 +1,150 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const vantagens = [
+  {t: 'Dados sob controle', d: 'As informações dos alunos ficam no computador do professor, não em servidores de terceiros. Mais simples de adequar à LGPD.'},
+  {t: 'Padrão da instituição', d: 'Provas, planos, atas e certificados saem com o logotipo e o modelo da instituição, em todos os cursos.'},
+  {t: 'Integração acadêmica', d: 'Exportação de notas e dados em Excel ou CSV, com as colunas que o sistema acadêmico exige.'},
+  {t: 'Licença institucional', d: 'Por número de professores, com renovação anual automática e atualizações incluídas.'},
+];
+const passos = [
+  ['Teste grátis', 'Professores e coordenação usam o Docelo por 30 dias, sem cadastro.'],
+  ['Demonstração', 'Apresentação para a equipe, com os documentos da própria instituição.'],
+  ['Proposta', 'Licença dimensionada ao número de professores e às necessidades do curso.'],
+  ['Implantação', 'Configuração, importação de turmas e alunos e treinamento da equipe.'],
+];
+---
+<section class="instituicoes" id="instituicoes" data-fundo-claro aria-labelledby="titulo-inst">
+  <div class="envoltorio">
+    <div class="inst-cabeca">
+      <span class="rotulo" data-revelar>Para instituições</span>
+      <h2 id="titulo-inst" class="titulo-secao claro-fundo" data-titulo-palavras>Mais tempo para ensinar. <span class="destaque">Mais controle</span> para a coordenação.</h2>
+    </div>
+    <div class="vantagens">
+      {vantagens.map((v, k) => (
+        <article class="vantagem" data-revelar data-atraso={k * 0.08}>
+          <span class="vantagem-n">0{k + 1}</span>
+          <h3>{v.t}</h3><p>{v.d}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="contratacao" data-revelar>
+      <h3>Como funciona a contratação</h3>
+      <ol class="passos">
+        {passos.map(([t, d], k) => (<li><span class="passo-n">{k + 1}</span><strong>{t}</strong><p>{d}</p></li>))}
+      </ol>
+    </div>
+
+    <div class="proposta" id="proposta">
+      <div class="proposta-texto" data-revelar>
+        <span class="rotulo">Solicitar proposta</span>
+        <h2 class="titulo-secao">Vamos conversar sobre a sua instituição.</h2>
+        <p class="texto-secao">Conte um pouco sobre o seu curso. Retornamos com uma proposta e, se desejar, agendamos uma demonstração para a equipe.</p>
+        <ul class="proposta-lista">
+          <li>Retorno por e-mail ou WhatsApp</li><li>Sem compromisso</li><li>Seus dados usados apenas para este contato</li>
+        </ul>
+      </div>
+      <form class="formulario" data-formulario novalidate data-revelar>
+        <div class="campos">
+          <label>Nome completo<input name="nome" required minlength="2" maxlength="120" autocomplete="name" /></label>
+          <label>Cargo<input name="cargo" maxlength="100" placeholder="Ex.: coordenador(a) de curso" autocomplete="organization-title" /></label>
+          <label class="largo">Instituição<input name="instituicao" required minlength="2" maxlength="200" autocomplete="organization" /></label>
+          <label>E-mail<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+          <label>Telefone ou WhatsApp<input name="telefone" type="tel" maxlength="40" autocomplete="tel" /></label>
+          <label class="largo">Número de professores
+            <select name="professores">
+              <option value="">Selecione</option><option>Até 10</option><option>11 a 20</option><option>21 a 50</option><option>51 a 100</option><option>Mais de 100</option>
+            </select>
+          </label>
+          <label class="largo">Mensagem<textarea name="mensagem" rows="4" maxlength="3000" placeholder="Cursos, necessidades, melhor horário para contato…"></textarea></label>
+          <label class="armadilha" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <label class="consentimento"><input type="checkbox" name="consentimento" required /> <span>Concordo com o uso dos meus dados para o retorno desta solicitação, conforme a <a href={`${base}/privacidade`}>Política de Privacidade</a>.</span></label>
+        <button class="botao botao-azul" type="submit" data-enviar>Enviar solicitação</button>
+        <p class="formulario-aviso" data-aviso role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .instituicoes { background: var(--claro); padding: clamp(90px, 11vw, 150px) 0; }
+  .vantagens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 56px; }
+  .vantagem { padding: 28px; border-radius: 20px; background: #fff; box-shadow: 0 20px 50px rgba(15,23,42,0.06), 0 0 0 1px rgba(15,23,42,0.05); }
+  .vantagem-n { font-family: var(--titulo); font-weight: 900; color: var(--menta); }
+  .vantagem h3 { font-size: 22px; color: var(--azul-escuro); margin-top: 12px; }
+  .vantagem p { color: var(--apoio); font-size: 15.5px; margin-top: 10px; }
+  .contratacao { margin-top: 70px; padding: 40px; border-radius: 24px; background: linear-gradient(135deg, #eef4ff, #ecfdf5); }
+  .contratacao h3 { font-size: 26px; color: var(--azul-escuro); }
+  .passos { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: p; position: relative; }
+  .passos::before { content: ''; position: absolute; left: 22px; right: 22px; top: 21px; height: 2px; background: linear-gradient(90deg, var(--azul), var(--menta)); opacity: 0.35; }
+  .passos li { position: relative; }
+  .passo-n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--azul), var(--menta)); position: relative; }
+  .passos strong { display: block; margin-top: 14px; font-size: 18px; color: var(--texto); }
+  .passos p { color: var(--apoio); font-size: 15px; margin-top: 6px; }
+
+  .proposta { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; margin-top: 110px; align-items: start; scroll-margin-top: 100px; }
+  .proposta .titulo-secao { max-width: 14ch; }
+  .proposta-lista { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 10px; color: var(--apoio); }
+  .proposta-lista li { display: flex; gap: 10px; align-items: center; }
+  .proposta-lista li::before { content: '✓'; color: var(--menta); font-weight: 700; }
+  .formulario { padding: 34px; border-radius: 24px; background: #fff; box-shadow: 0 30px 70px rgba(15,23,42,0.1), 0 0 0 1px rgba(15,23,42,0.05); }
+  .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .campos label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; color: var(--texto); }
+  .campos .largo { grid-column: span 2; }
+  input, select, textarea { font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--linha); background: #fbfcfe; color: var(--texto); transition: border 0.2s, box-shadow 0.2s; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 4px rgba(37,99,235,0.12); }
+  .invalido { border-color: var(--vermelho) !important; }
+  .armadilha { position: absolute !important; left: -9999px; }
+  .consentimento { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--apoio); margin: 20px 0; }
+  .consentimento input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--azul); }
+  .formulario .botao { width: 100%; }
+  .formulario-aviso { margin-top: 14px; font-size: 15px; min-height: 1.4em; }
+  .formulario-aviso.ok { color: var(--verde); } .formulario-aviso.erro { color: var(--vermelho); }
+
+  @media (max-width: 1060px) { .vantagens { grid-template-columns: 1fr 1fr; } .passos { grid-template-columns: 1fr 1fr; } .passos::before { display: none; } }
+  @media (max-width: 860px) { .proposta { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .vantagens, .passos, .campos { grid-template-columns: 1fr; } .campos .largo { grid-column: auto; } .formulario, .contratacao { padding: 22px; } }
+</style>
+
+<script>
+  import {SUPABASE_URL, SUPABASE_CHAVE} from '../scripts/config';
+  const form = document.querySelector<HTMLFormElement>('[data-formulario]')!;
+  const aviso = form.querySelector<HTMLElement>('[data-aviso]')!;
+  const botao = form.querySelector<HTMLButtonElement>('[data-enviar]')!;
+  const mostrar = (texto: string, tipo: 'ok' | 'erro') => { aviso.textContent = texto; aviso.className = `formulario-aviso ${tipo}`; };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = new FormData(form);
+    if (String(d.get('site') || '')) return; // robô
+    let valido = true;
+    form.querySelectorAll<HTMLInputElement>('[required]').forEach((c) => {
+      const ok = c.type === 'checkbox' ? c.checked : c.checkValidity() && c.value.trim().length > 0;
+      c.classList.toggle('invalido', !ok);
+      if (!ok) valido = false;
+    });
+    if (!valido) { mostrar('Preencha nome, instituição e um e-mail válido, e marque a concordância.', 'erro'); return; }
+    const txt = (k: string) => (String(d.get(k) || '').trim() || null);
+    const corpo = {nome: txt('nome'), email: txt('email'), telefone: txt('telefone'), instituicao: txt('instituicao'), cargo: txt('cargo'),
+      professores: txt('professores'), mensagem: txt('mensagem'), origem: location.pathname};
+    botao.disabled = true; botao.textContent = 'Enviando…';
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/solicitacoes`, {
+        method: 'POST',
+        headers: {apikey: SUPABASE_CHAVE, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
+        body: JSON.stringify(corpo),
+      });
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        throw new Error(j.message && /Solicita|Muitas/.test(j.message) ? j.message : 'Não foi possível enviar agora. Tente novamente em instantes.');
+      }
+      form.reset();
+      mostrar('Solicitação enviada. Obrigado! Entraremos em contato em breve.', 'ok');
+    } catch (err) {
+      mostrar((err as Error).message || 'Não foi possível enviar agora.', 'erro');
+    } finally {
+      botao.disabled = false; botao.textContent = 'Enviar solicitação';
+    }
+  });
+</script>

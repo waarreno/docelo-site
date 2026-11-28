@@ -1,0 +1,67 @@
+---
+import Aneis from './Aneis.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<header class="topo" data-topo>
+  <div class="envoltorio topo-linha">
+    <a class="marca" href={`${base}/`} aria-label="Docelo — início">
+      <Aneis tamanho={34} />
+      <span>docelo</span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href={`${base}/#funcoes`}>Funções</a>
+      <a href={`${base}/#instituicoes`}>Para instituições</a>
+      <a href={`${base}/#autoria`}>Quem criou</a>
+      <a href={`${base}/#perguntas`}>Perguntas</a>
+    </nav>
+    <a class="botao botao-primario topo-botao" href={`${base}/#baixar`}>Baixar grátis</a>
+    <button class="menu-botao" aria-label="Abrir menu" aria-expanded="false" data-menu-botao><span></span><span></span></button>
+  </div>
+</header>
+
+<style>
+  .topo { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s; }
+  .topo.rolado { background: rgba(11, 17, 32, 0.72); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); box-shadow: 0 1px 0 rgba(255,255,255,0.06); }
+  .topo.claro.rolado { background: rgba(247, 249, 252, 0.82); box-shadow: 0 1px 0 rgba(15,23,42,0.08); }
+  .topo-linha { display: flex; align-items: center; gap: 28px; height: 74px; }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--titulo); font-weight: 900; font-size: 26px; color: #fff; letter-spacing: -0.01em; }
+  .claro .marca { color: var(--azul-escuro); }
+  .menu { display: flex; gap: 30px; margin-left: auto; }
+  .menu a { text-decoration: none; color: rgba(226, 232, 240, 0.82); font-size: 15px; font-weight: 500; position: relative; }
+  .claro .menu a { color: var(--apoio); }
+  .menu a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--menta); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+  .menu a:hover::after { transform: scaleX(1); }
+  .topo-botao { padding: 11px 20px; font-size: 15px; }
+  .menu-botao { display: none; }
+  @media (max-width: 860px) {
+    .menu { display: none; position: absolute; top: 74px; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(11,17,32,0.99); backdrop-filter: blur(12px); padding: 10px 16px 20px; }
+    .menu.aberto { display: flex; }
+    .menu a { padding: 14px 4px; font-size: 17px; color: #e2e8f0 !important; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .topo-botao { margin-left: auto; padding: 10px 16px; font-size: 14px; }
+    .menu-botao { display: grid; gap: 6px; background: none; border: 0; padding: 10px 4px; cursor: pointer; }
+    .menu-botao span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; }
+    .claro .menu-botao span { background: var(--azul-escuro); }
+  }
+</style>
+
+<script>
+  const topo = document.querySelector<HTMLElement>('[data-topo]')!;
+  const atualizar = () => topo.classList.toggle('rolado', window.scrollY > 20);
+  atualizar();
+  window.addEventListener('scroll', atualizar, {passive: true});
+  const botao = document.querySelector<HTMLButtonElement>('[data-menu-botao]')!;
+  const menu = topo.querySelector('.menu')!;
+  botao.addEventListener('click', () => {
+    const aberto = menu.classList.toggle('aberto');
+    botao.setAttribute('aria-expanded', String(aberto));
+  });
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => menu.classList.remove('aberto')));
+  // Topo claro sobre seções claras.
+  const claras = document.querySelectorAll('[data-fundo-claro]');
+  const tom = () => {
+    const algum = [...claras].some((el) => { const r = el.getBoundingClientRect(); return r.top <= 74 && r.bottom > 74; });
+    topo.classList.toggle('claro', algum);
+  };
+  tom();
+  window.addEventListener('scroll', tom, {passive: true});
+</script>

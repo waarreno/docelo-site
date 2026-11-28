@@ -1,0 +1,35 @@
+---
+import Aneis from './Aneis.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ano = new Date().getFullYear();
+---
+<footer class="rodape">
+  <div class="envoltorio rodape-grade">
+    <div>
+      <a class="rodape-marca" href={`${base}/`}><Aneis tamanho={30} /> docelo</a>
+      <p>Planejamento, avaliação e notas.</p>
+    </div>
+    <nav aria-label="Rodapé">
+      <a href={`${base}/#funcoes`}>Funções</a>
+      <a href={`${base}/#instituicoes`}>Para instituições</a>
+      <a href={`${base}/#proposta`}>Solicitar proposta</a>
+      <a href={`${base}/#baixar`}>Baixar</a>
+    </nav>
+    <nav aria-label="Documentos">
+      <a href={`${base}/termos`}>Termos de Uso</a>
+      <a href={`${base}/privacidade`}>Política de Privacidade</a>
+    </nav>
+  </div>
+  <div class="envoltorio rodape-base">© {ano} Docelo. Todos os direitos reservados.</div>
+</footer>
+
+<style>
+  .rodape { background: #070b16; color: var(--apoio-escuro); padding: 60px 0 30px; font-size: 15px; }
+  .rodape-grade { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+  .rodape-marca { display: inline-flex; align-items: center; gap: 10px; font-family: var(--titulo); font-weight: 900; font-size: 24px; color: #fff; text-decoration: none; }
+  .rodape-grade p { margin-top: 10px; }
+  nav { display: grid; gap: 10px; align-content: start; }
+  nav a { text-decoration: none; } nav a:hover { color: #fff; }
+  .rodape-base { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px; }
+  @media (max-width: 700px) { .rodape-grade { grid-template-columns: 1fr; } }
+</style>

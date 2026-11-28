@@ -1,0 +1,145 @@
+---
+// Cartão-resposta desenhado em SVG e corrigido ao vivo quando entra na tela.
+const N = 25;
+const L = ['A', 'B', 'C', 'D', 'E'];
+let semente = 7;
+const aleatorio = () => ((semente = (semente * 9301 + 49297) % 233280) / 233280);
+const gab = Array.from({length: N}, () => L[Math.floor(aleatorio() * 5)]);
+const erros: Record<number, string | null> = {3: 'x', 10: 'x', 16: 'x', 21: null};
+const resp = gab.map((g, i) => (i in erros ? (erros[i] === null ? null : L[(L.indexOf(g) + 2) % 5]) : g));
+const W = 780, H = 900, LIN = 44, BOL = 30, PASSO = 46, TOPO = 285;
+const posQ = (i: number) => (i < 13 ? {x: 70, y: TOPO + i * LIN} : {x: 430, y: TOPO + (i - 13) * LIN});
+const posB = (i: number, l: string) => ({x: posQ(i).x + 60 + L.indexOf(l) * PASSO, y: posQ(i).y});
+const r = BOL / 2 + 6, C = 2 * Math.PI * r;
+const qr = Array.from({length: 81}, (_, k) => aleatorio() > 0.5 || k % 10 === 0);
+---
+<section class="correcao escura" aria-labelledby="titulo-correcao">
+  <div class="envoltorio correcao-grade">
+    <div class="correcao-texto">
+      <span class="rotulo" data-revelar>Destaque</span>
+      <h2 id="titulo-correcao" class="titulo-secao" data-titulo-palavras>Fotografe. O Docelo <span class="destaque">corrige</span>.</h2>
+      <p class="texto-secao" data-revelar>Os cartões-resposta são lidos por foto do celular ou digitalização. As marcações duvidosas vão para revisão, e as notas entram direto no boletim. No fim, um PDF com cada cartão corrigido para a devolutiva aos alunos.</p>
+      <div class="numeros" data-revelar>
+        <div><strong><span data-contar="90">90</span></strong><span>questões no cartão do simulado</span></div>
+        <div><strong><span data-contar="5">5</span></strong><span>alternativas, A a E</span></div>
+        <div><strong>1</strong><span>PDF com todos os corrigidos</span></div>
+      </div>
+      <div class="legenda" data-revelar>
+        <span><i class="l-certa"></i>correta</span><span><i class="l-errada"></i>incorreta</span><span><i class="l-gabarito"></i>gabarito</span>
+      </div>
+    </div>
+
+    <div class="correcao-cartao" data-cartao>
+      <div class="placar" data-placar>
+        <small>Acertos</small><strong><b data-acertos>0</b><em> de {N}</em></strong>
+        <small>Nota</small><strong class="nota" data-nota>0,0</strong>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Cartão-resposta de 25 questões sendo corrigido: 21 acertos, nota 8,4">
+        <defs>
+          <linearGradient id="rastro" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2563EB" stop-opacity="0" /><stop offset="1" stop-color="#2563EB" stop-opacity="0.2" /></linearGradient>
+        </defs>
+        <rect width={W} height={H} rx="10" fill="#fff" />
+        {[[24, 24], [W - 54, 24], [24, H - 54], [W - 54, H - 54]].map(([x, y]) => <rect x={x} y={y} width="30" height="30" fill="#111" />)}
+        {qr.map((on, k) => on && <rect x={80 + (k % 9) * 11} y={78 + Math.floor(k / 9) * 11} width="11" height="11" fill="#111" />)}
+        <text x="210" y="100" font-family="Lato, sans-serif" font-weight="700" font-size="30" fill="#111">CARTÃO-RESPOSTA</text>
+        <text x="210" y="134" font-family="Lato, sans-serif" font-size="20" fill="#333">Avaliação A1 · 2026.2</text>
+        <rect x="210" y="150" width="500" height="34" rx="4" fill="none" stroke="#999" />
+        <text x="220" y="174" font-family="Lato, sans-serif" font-size="20" fill="#333">Aluno(a): Amanda Ribeiro · 202600001</text>
+        <line x1="60" x2={W - 60} y1="240" y2="240" stroke="#ccc" />
+        {gab.map((_, i) => (
+          <g>
+            <text x={posQ(i).x + 30} y={posQ(i).y + 7} text-anchor="end" font-family="Lato, sans-serif" font-weight="700" font-size="20" fill="#333">{i + 1}</text>
+            {L.map((l) => {
+              const b = posB(i, l); const m = resp[i] === l;
+              return (<g><circle cx={b.x} cy={b.y} r={BOL / 2} fill={m ? '#2A2A2A' : '#fff'} stroke="#777" stroke-width="1.6" />{!m && <text x={b.x} y={b.y + 5} text-anchor="middle" font-family="Lato, sans-serif" font-size="14" fill="#888">{l}</text>}</g>);
+            })}
+          </g>
+        ))}
+        <g data-varredura opacity="0">
+          <rect x="40" y="-60" width={W - 80} height="60" fill="url(#rastro)" />
+          <line x1="40" x2={W - 40} y1="0" y2="0" stroke="#2563EB" stroke-width="3" />
+        </g>
+        {gab.map((g, i) => {
+          const m = resp[i]; const ok = m === g; const e = posB(i, 'E');
+          return (
+            <g class="questao" data-q={i} data-ok={ok ? '1' : '0'}>
+              {m && (() => { const b = posB(i, m); return <circle class="marca" cx={b.x} cy={b.y} r={r} fill="none" stroke={ok ? '#1E8E3E' : '#D32F2F'} stroke-width="4.5" stroke-dasharray={C} stroke-dashoffset={C} transform={`rotate(-90 ${b.x} ${b.y})`} />; })()}
+              {!ok && (() => { const b = posB(i, g); return <circle class="gabarito" cx={b.x} cy={b.y} r={r} fill="none" stroke="#1E8E3E" stroke-width="3" stroke-dasharray="7 6" opacity="0" />; })()}
+              <g class="sinal" transform={`translate(${e.x + 42} ${e.y})`} opacity="0">
+                {ok ? <path d="M -9 1 L -2 9 L 12 -9" fill="none" stroke="#1E8E3E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+                  : <path d="M -8 -8 L 8 8 M -8 8 L 8 -8" fill="none" stroke="#D32F2F" stroke-width="4.5" stroke-linecap="round" />}
+              </g>
+            </g>
+          );
+        })}
+      </svg>
+      <button class="repetir" data-repetir>↻ Corrigir de novo</button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .correcao { overflow: hidden; }
+  .correcao::before { content: ''; position: absolute; right: -10%; top: 10%; width: 900px; height: 900px; background: radial-gradient(circle, rgba(16,185,129,0.16), transparent 62%); pointer-events: none; }
+  .correcao-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+  .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+  .numeros div { padding: 18px; border-radius: 16px; background: rgba(255,255,255,0.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
+  .numeros strong { display: block; font-family: var(--titulo); font-size: 40px; font-weight: 900; color: #fff; line-height: 1; }
+  .numeros div > span { font-size: 14px; color: var(--apoio-escuro); }
+  .legenda { display: flex; gap: 26px; margin-top: 30px; font-size: 15px; color: #cbd5e1; }
+  .legenda span { display: flex; align-items: center; gap: 10px; }
+  .legenda i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #4ade80; }
+  .l-errada { border-color: #f87171 !important; } .l-gabarito { border-style: dashed !important; }
+  .correcao-cartao { position: relative; max-width: 560px; justify-self: center; width: 100%; }
+  .correcao-cartao svg { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 50px 110px rgba(0,0,0,0.5); transform: perspective(1600px) rotateY(-6deg) rotateX(3deg); }
+  .placar { position: absolute; left: -70px; top: 30%; z-index: 2; padding: 16px 22px; border-radius: 16px; background: rgba(255,255,255,0.97); box-shadow: 0 0 0 2px var(--menta), 0 24px 60px rgba(0,0,0,0.4); color: var(--texto); }
+  .placar small { display: block; font-size: 13px; color: var(--apoio); }
+  .placar strong { display: block; font-family: var(--titulo); font-size: 44px; font-weight: 900; line-height: 1; color: var(--azul-escuro); font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  .placar em { font-style: normal; font-size: 20px; color: var(--apoio); }
+  .placar .nota { color: var(--menta); margin-bottom: 0; }
+  .repetir { position: absolute; right: 0; bottom: -46px; background: none; border: 0; color: #94a3b8; cursor: pointer; font-size: 14px; }
+  .repetir:hover { color: #fff; }
+  @media (max-width: 960px) {
+    .correcao-grade { grid-template-columns: 1fr; }
+    .placar { left: auto; right: -6px; top: -30px; padding: 10px 14px; } .placar strong { font-size: 30px; }
+    .numeros { grid-template-columns: 1fr 1fr 1fr; gap: 10px; } .numeros strong { font-size: 30px; }
+  }
+</style>
+
+<script>
+  import {gsap, ScrollTrigger, reduzir} from '../scripts/animacoes';
+  const caixa = document.querySelector<HTMLElement>('[data-cartao]')!;
+  const varredura = caixa.querySelector<SVGGElement>('[data-varredura]')!;
+  const questoes = [...caixa.querySelectorAll<SVGGElement>('.questao')];
+  const acertosEl = caixa.querySelector('[data-acertos]')!;
+  const notaEl = caixa.querySelector('[data-nota]')!;
+  let tl: gsap.core.Timeline | null = null;
+
+  const montar = () => {
+    tl?.kill();
+    const placar = {acertos: 0};
+    const mostrar = () => { acertosEl.textContent = String(placar.acertos); notaEl.textContent = (placar.acertos * 0.4).toFixed(1).replace('.', ','); };
+    gsap.set(caixa.querySelectorAll('.marca'), {attr: {'stroke-dashoffset': 2 * Math.PI * 21}});
+    gsap.set(caixa.querySelectorAll('.gabarito, .sinal'), {opacity: 0});
+    placar.acertos = 0; mostrar();
+    tl = gsap.timeline();
+    tl.fromTo(varredura, {opacity: 1, attr: {transform: 'translate(0 230)'}}, {attr: {transform: 'translate(0 850)'}, duration: 1.6, ease: 'power1.inOut'})
+      .to(varredura, {opacity: 0, duration: 0.2});
+    questoes.forEach((q, i) => {
+      const t = 1.8 + i * 0.09;
+      const ok = q.dataset.ok === '1';
+      tl!.to(q.querySelectorAll('.marca'), {attr: {'stroke-dashoffset': 0}, duration: 0.35, ease: 'power2.out'}, t)
+        .to(q.querySelectorAll('.gabarito'), {opacity: 1, duration: 0.3}, t + 0.1)
+        .fromTo(q.querySelectorAll('.sinal'), {opacity: 0}, {opacity: 1, duration: 0.25}, t + 0.05)
+        .call(() => { if (ok) { placar.acertos += 1; mostrar(); } }, [], t + 0.1);
+    });
+  };
+  const final = () => {
+    gsap.set(caixa.querySelectorAll('.marca'), {attr: {'stroke-dashoffset': 0}});
+    gsap.set(caixa.querySelectorAll('.gabarito, .sinal'), {opacity: 1});
+    acertosEl.textContent = '21'; notaEl.textContent = '8,4';
+  };
+  if (reduzir) final();
+  else ScrollTrigger.create({trigger: caixa, start: 'top 70%', once: true, onEnter: montar});
+  caixa.querySelector('[data-repetir]')!.addEventListener('click', () => (reduzir ? final() : montar()));
+</script>
