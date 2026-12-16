@@ -1,8 +1,8 @@
 import {defineConfig} from 'astro/config';
 
-// Endereço provisório no GitHub Pages: https://waarreno.github.io/docelo-site/
+// Domínio próprio (GitHub Pages com domínio personalizado; o endereço github.io redireciona para cá).
 export default defineConfig({
-  site: 'https://waarreno.github.io',
-  base: '/docelo-site',
+  site: 'https://docelo.app.br',
+  base: '/',
   trailingSlash: 'ignore',
 });
