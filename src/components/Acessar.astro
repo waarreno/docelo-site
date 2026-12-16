@@ -1,0 +1,37 @@
+---
+import Aneis from './Aneis.astro';
+const acessos = [
+  {t: 'Professores e equipe', d: 'Administração, coordenação, secretaria e professores da instituição contratante.', rotulo: 'Entrar no Docelo', href: 'https://app.docelo.app.br/entrar'},
+  {t: 'Alunos', d: 'Notas, cartões corrigidos e provas on-line, com matrícula e código.', rotulo: 'Portal do aluno', href: 'https://app.docelo.app.br/portal'},
+];
+---
+<section class="acessar escura" id="acessar" aria-labelledby="titulo-acessar">
+  <div class="acessar-aneis" aria-hidden="true"><Aneis tamanho="100%" /></div>
+  <div class="envoltorio acessar-caixa">
+    <span class="rotulo" data-revelar>Acesso</span>
+    <h2 id="titulo-acessar" class="titulo-secao" data-titulo-palavras>Já usa o Docelo? <span class="destaque">Acesse aqui</span>.</h2>
+    <div class="acessar-cartoes">
+      {acessos.map((a, k) => (
+        <article class="acessar-cartao" data-revelar data-atraso={k * 0.08}>
+          <strong>{a.t}</strong>
+          <p>{a.d}</p>
+          <a class:list={['botao', k === 0 ? 'botao-primario' : 'botao-secundario']} href={a.href}>{a.rotulo}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .acessar { overflow: hidden; text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(16,185,129,0.2), transparent 60%), var(--noite); }
+  .acessar-aneis { position: absolute; width: 900px; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0.06; animation: gira 80s linear infinite; pointer-events: none; }
+  @keyframes gira { to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .acessar-caixa { display: flex; flex-direction: column; align-items: center; position: relative; }
+  .acessar-caixa .titulo-secao { max-width: none; }
+  .acessar-cartoes { margin-top: 50px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; max-width: 860px; text-align: left; }
+  .acessar-cartao { display: flex; flex-direction: column; gap: 10px; padding: 30px; border-radius: 20px; background: rgba(255,255,255,0.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); }
+  .acessar-cartao strong { color: #fff; font-size: 20px; }
+  .acessar-cartao p { color: var(--apoio-escuro); font-size: 15px; flex: 1; }
+  .acessar-cartao .botao { align-self: flex-start; margin-top: 8px; }
+  @media (max-width: 700px) { .acessar-cartoes { grid-template-columns: 1fr; } }
+</style>
